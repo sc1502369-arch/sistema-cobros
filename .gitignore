@@ -1,0 +1,5 @@
+.config/
+.cache/
+.termux/
+storage/
+*.sh
