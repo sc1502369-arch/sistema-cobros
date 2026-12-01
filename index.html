@@ -2,24 +2,41 @@
 <html lang="es">
 <head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Company Sharown - Tienda Oficial</title>
+<title>Company Sharown - Global Store</title>
 <style>
-body{font-family:sans-serif;background:#0b0f19;color:#f1f5f9;text-align:center;padding:20px}
-.card{background:#131b2e;border:1px solid #38bdf8;border-radius:14px;padding:20px;margin:15px auto;max-width:380px}
+body{font-family:sans-serif;background:#0b0f19;color:#f1f5f9;text-align:center;padding:20px;margin:0}
+.card{background:#131b2e;border:1px solid #38bdf8;border-radius:14px;padding:22px;margin:15px auto;max-width:380px}
 .price{font-size:32px;font-weight:bold;color:#38bdf8;margin:10px 0}
-.btn{display:block;background:#25d366;color:#fff;text-decoration:none;padding:13px;border-radius:8px;font-weight:bold;margin-top:10px}
-.mp{background:#009ee3}
+.btn{display:block;color:#fff;text-decoration:none;padding:13px;border-radius:8px;font-weight:bold;margin-top:10px}
+.mp{background:#009ee3} .wa{background:#25d366}
+.lang{background:#1e293b;color:#fff;border:1px solid #38bdf8;padding:6px 14px;border-radius:6px;margin:4px;cursor:pointer}
 </style>
 </head>
 <body>
 <h1>COMPANY SHAROWN</h1>
-<p>Soluciones digitales y entregas inmediatas</p>
-<div class="card"><h2>Paquete Esencial</h2><div class="price">$299 MXN</div>
-<a href="https://wa.me/529981985930" class="btn mp">Pagar / Pedir ($299)</a></div>
-<div class="card"><h2>Paquete Profesional</h2><div class="price">$599 MXN</div>
-<a href="https://wa.me/529981985930" class="btn mp">Pagar / Pedir ($599)</a></div>
-<div class="card"><h2>Paquete Empresarial</h2><div class="price">$799 MXN</div>
-<a href="https://wa.me/529981985930" class="btn mp">Pagar / Pedir ($799)</a></div>
-<p style="color:#94a3b8;font-size:13px">WhatsApp: +52 998 198 5930 | Akil y Oxkutzcab, Yucatán</p>
+<p id="sub">Soluciones digitales y entregas inmediatas</p>
+<div>
+<button class="lang" onclick="setL('es')">Español</button>
+<button class="lang" onclick="setL('en')">English</button>
+<button class="lang" onclick="setL('pt')">Português</button>
+</div>
+<div class="card"><h2 id="t1">Paquete Esencial</h2><div class="price">$299 MXN</div>
+<a href="PEGA_AQUI_TU_LINK_DE_299" class="btn mp b-mp">Pagar con Mercado Pago</a>
+<a href="https://wa.me{NUM}?text=Hola,%20pague%20el%20Paquete%20de%20299" class="btn wa b-wa">Confirmar por WhatsApp</a></div>
+<div class="card"><h2 id="t2">Paquete Profesional</h2><div class="price">$599 MXN</div>
+<a href="PEGA_AQUI_TU_LINK_DE_599" class="btn mp b-mp">Pagar con Mercado Pago</a>
+<a href="https://wa.me{NUM}?text=Hola,%20pague%20el%20Paquete%20de%20599" class="btn wa b-wa">Confirmar por WhatsApp</a></div>
+<div class="card"><h2 id="t3">Paquete Empresarial</h2><div class="price">$799 MXN</div>
+<a href="PEGA_AQUI_TU_LINK_DE_799" class="btn mp b-mp">Pagar con Mercado Pago</a>
+<a href="https://wa.me{NUM}?text=Hola,%20pague%20el%20Paquete%20de%20799" class="btn wa b-wa">Confirmar por WhatsApp</a></div>
+<p id="foot" style="color:#94a3b8;font-size:13px;margin-top:25px">WhatsApp: +52 998 198 5930 | Entrega global digital • Recogida local en Akil y Oxkutzcab, Yucatán</p>
+<script>
+const d={
+es:{sub:"Soluciones digitales y entregas inmediatas",t1:"Paquete Esencial",t2:"Paquete Profesional",t3:"Paquete Empresarial",mp:"Pagar con Mercado Pago",wa:"Confirmar por WhatsApp",foot:"WhatsApp: +52 998 198 5930 | Entrega global digital • Recogida local en Akil y Oxkutzcab, Yucatán"},
+en:{sub:"Digital solutions and instant delivery",t1:"Essential Package",t2:"Professional Package",t3:"Enterprise Package",mp:"Pay with Mercado Pago",wa:"Confirm via WhatsApp",foot:"WhatsApp: +52 998 198 5930 | Global digital delivery • Local pickup in Akil & Oxkutzcab, Yucatan"},
+pt:{sub:"Soluções digitais e entrega imediata",t1:"Pacote Essencial",t2:"Pacote Profissional",t3:"Pacote Empresarial",mp:"Pagar com Mercado Pago",wa:"Confirmar no WhatsApp",foot:"WhatsApp: +52 998 198 5930 | Entrega digital global • Retirada local em Akil e Oxkutzcab, Yucatán"}
+};
+function setL(l){for(let k of['sub','t1','t2','t3','foot'])document.getElementById(k).innerText=d[l][k];document.querySelectorAll('.b-mp').forEach(e=>e.innerText=d[l].mp);document.querySelectorAll('.b-wa').forEach(e=>e.innerText=d[l].wa);}
+</script>
 </body>
 </html>
